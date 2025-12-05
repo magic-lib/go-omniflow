@@ -156,7 +156,7 @@ func (s *RpcService) StartServer() error {
 	if s.listener == nil {
 		port := 0
 		if s.serverConn != nil {
-			port, _ = conv.Int(s.serverConn.Port)
+			port, _ = conv.Convert[int](s.serverConn.Port)
 		}
 		l, newServerAddr, err := defaultListenTCP(port)
 		if err != nil {
